@@ -10,7 +10,8 @@ class Settings(BaseSettings):
     relaydesk_env: str = "development"
     api_host: str = "0.0.0.0"
     api_port: int = 8000
+    relaydesk_storage_dir: str = "/tmp/relaydesk-storage"
+    session_ttl_hours: int = 72
 
 
 settings = Settings()
-

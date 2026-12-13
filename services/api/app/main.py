@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.db import get_conn
+from app.routes_p01 import router as p01_router
 
 app = FastAPI(
     title="Relaydesk API",
@@ -19,6 +20,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(p01_router)
 
 
 @app.get("/healthz")

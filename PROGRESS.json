@@ -1,7 +1,7 @@
 {
   "phases": {
     "P00": "done",
-    "P01": "pending",
+    "P01": "done",
     "P02": "pending",
     "P03": "pending",
     "P04": "pending",
@@ -19,13 +19,13 @@
   "current": {
     "action": "done",
     "agent": "Antigravity",
-    "task": "P00.6",
-    "files": "compose.yml,.github/workflows/ci.yml,LICENSE,.env.example,README.md,pnpm-workspace.yaml,package.json,apps/web,services/api,services/worker,migrations,docs/adr,docs/evidence/P00.md",
-    "test": "PASS pytest 5/5; tsc --noEmit 0 errors; docker compose up db/api/worker/web healthy; migrate up/down/up + seed + /healthz /readyz /v1/demo/summary /api/health verified",
-    "risk": "P01 auth and workspace isolation not yet implemented",
-    "next": "Begin P01: local setup wizard, login, workspaces, roles, and audit",
-    "utc": "2026-12-13T04:16:57.583052+00:00",
-    "head": null,
+    "task": "P01.1",
+    "files": "migrations/0002_auth_workspaces_audit.up.sql,migrations/0002_auth_workspaces_audit.down.sql,services/api/app/auth.py,services/api/app/routes_p01.py,services/api/app/main.py,services/api/app/config.py,services/api/tests/test_p01.py,tests/test_p01_isolation.py,apps/web/src/app/setup/page.tsx,apps/web/src/app/login/page.tsx,apps/web/src/app/admin/page.tsx,docs/evidence/P01.md,README.md",
+    "test": "PASS pytest 9/9 unit + 1/1 live isolation/revocation; tsc --noEmit 0 errors; migrate 0002 up/down/up; web /setup /login /admin 200",
+    "risk": "P02 provider SDK and model router not yet implemented",
+    "next": "Begin P02: provider SDK, mock, compatible endpoint, local model, streaming, usage, and router",
+    "utc": "2026-12-13T05:28:55.967795+00:00",
+    "head": "d4096c3f7b02f35446b400c92b6f041d2baac4be",
     "status": "done"
   },
   "history": [
@@ -75,6 +75,30 @@
       "next": "Begin P01: local setup wizard, login, workspaces, roles, and audit",
       "utc": "2026-12-13T04:16:57.583052+00:00",
       "head": null,
+      "status": "done"
+    },
+    {
+      "action": "start",
+      "agent": "Antigravity",
+      "task": "P01.1",
+      "files": "docs/evidence/P01.md",
+      "test": "not run",
+      "risk": "auth and tenant isolation pending",
+      "next": "Create docs/evidence/P01.md and migration 0002",
+      "utc": "2026-12-13T05:25:19.513697+00:00",
+      "head": "d4096c3f7b02f35446b400c92b6f041d2baac4be",
+      "status": "running"
+    },
+    {
+      "action": "done",
+      "agent": "Antigravity",
+      "task": "P01.1",
+      "files": "migrations/0002_auth_workspaces_audit.up.sql,migrations/0002_auth_workspaces_audit.down.sql,services/api/app/auth.py,services/api/app/routes_p01.py,services/api/app/main.py,services/api/app/config.py,services/api/tests/test_p01.py,tests/test_p01_isolation.py,apps/web/src/app/setup/page.tsx,apps/web/src/app/login/page.tsx,apps/web/src/app/admin/page.tsx,docs/evidence/P01.md,README.md",
+      "test": "PASS pytest 9/9 unit + 1/1 live isolation/revocation; tsc --noEmit 0 errors; migrate 0002 up/down/up; web /setup /login /admin 200",
+      "risk": "P02 provider SDK and model router not yet implemented",
+      "next": "Begin P02: provider SDK, mock, compatible endpoint, local model, streaming, usage, and router",
+      "utc": "2026-12-13T05:28:55.967795+00:00",
+      "head": "d4096c3f7b02f35446b400c92b6f041d2baac4be",
       "status": "done"
     }
   ]

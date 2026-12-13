@@ -4,7 +4,7 @@
 
 Give a bot an outcome, inspect a short plan, follow its work in real time, take control of the browser or workspace when needed, review a real deliverable with citations and diffs, and decide what leaves your workspace.
 
-> **Current Status:** `P00` (Foundation, Monorepo, Compose, Migrations & Seeded Demo) is **complete**. See [PLAN.md](./PLAN.md) and [docs/evidence/P00.md](./docs/evidence/P00.md) for verified milestone details.
+> **Current Status:** `P01` (Auth, Workspaces, Roles, Invitations, Secrets Refs & Audit) is **complete**. See [PLAN.md](./PLAN.md), [docs/evidence/P00.md](./docs/evidence/P00.md), and [docs/evidence/P01.md](./docs/evidence/P01.md).
 
 ---
 
@@ -112,8 +112,8 @@ pnpm --filter @relaydesk/web build
 | Gate | Focus | Status |
 |---|---|---|
 | **P00** | Monorepo, ADRs, License, CI, Compose, Migrations & Seeded Demo | Done |
-| **P01** | Local setup wizard, login, workspaces, invitations, roles, secrets refs & audit | Next |
-| **P02** | Provider SDK, mock, compatible endpoint, local model, streaming & router | Pending |
+| **P01** | Local setup wizard, login, workspaces, invitations, roles, secrets refs & audit | Done |
+| **P02** | Provider SDK, mock, compatible endpoint, local model, streaming & router | Next |
 | **P03** | Bot builder, project threads, attachments, composer, SSE & artifact versions | Pending |
 | **P04** | Durable task graph, delegation, budgets, approval inbox & recovery | Pending |
 | **P05** | Document extraction, citations, scoped memory & 40-hour launch demo *(Local Alpha)* | Pending |

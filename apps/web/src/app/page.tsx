@@ -32,6 +32,11 @@ export default async function HomePage() {
     <main className="container">
       <header className="header">
         <span className="wordmark">Relaydesk</span>
+        <nav className="nav-links" aria-label="Primary">
+          <Link href="/setup">Setup</Link>
+          <Link href="/login">Login</Link>
+          <Link href="/admin">Admin</Link>
+        </nav>
         <span className="badge">
           <span>Sample &amp; Local Stack</span>
           <span className="mono">API: {apiStatus}</span>
