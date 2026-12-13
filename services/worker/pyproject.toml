@@ -1,0 +1,19 @@
+[project]
+name = "relaydesk-worker"
+version = "0.1.0"
+description = "Relaydesk Postgres-backed durable worker"
+requires-python = ">=3.12"
+dependencies = [
+  "psycopg[binary]==3.2.4",
+  "pydantic-settings==2.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+

@@ -1,0 +1,28 @@
+# Dependencies & virtualenvs
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Next.js / build artifacts
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & local state
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+data/
+storage/
+tmp/
+

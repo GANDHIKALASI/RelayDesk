@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install API and Worker test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./services/api[dev]" -e "./services/worker[dev]"
+      - name: Run API tests
+        run: pytest services/api/tests
+      - name: Run Worker tests
+        run: pytest services/worker/tests
+
+  web-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.17.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --filter @relaydesk/web
+      - name: Typecheck and build web
+        run: |
+          pnpm --filter @relaydesk/web lint
+          pnpm --filter @relaydesk/web build
+
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q
+

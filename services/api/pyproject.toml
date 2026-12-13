@@ -1,0 +1,22 @@
+[project]
+name = "relaydesk-api"
+version = "0.1.0"
+description = "Relaydesk FastAPI control plane"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "psycopg[binary]==3.2.4",
+  "pydantic-settings==2.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "httpx==0.28.1",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+

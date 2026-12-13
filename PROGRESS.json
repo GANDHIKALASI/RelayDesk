@@ -1,0 +1,81 @@
+{
+  "phases": {
+    "P00": "done",
+    "P01": "pending",
+    "P02": "pending",
+    "P03": "pending",
+    "P04": "pending",
+    "P05": "pending",
+    "P06": "pending",
+    "P07": "pending",
+    "P08": "pending",
+    "P09": "pending",
+    "P10": "pending",
+    "P11": "pending",
+    "P12": "pending",
+    "P13": "pending",
+    "P14": "pending"
+  },
+  "current": {
+    "action": "done",
+    "agent": "Antigravity",
+    "task": "P00.6",
+    "files": "compose.yml,.github/workflows/ci.yml,LICENSE,.env.example,README.md,pnpm-workspace.yaml,package.json,apps/web,services/api,services/worker,migrations,docs/adr,docs/evidence/P00.md",
+    "test": "PASS pytest 5/5; tsc --noEmit 0 errors; docker compose up db/api/worker/web healthy; migrate up/down/up + seed + /healthz /readyz /v1/demo/summary /api/health verified",
+    "risk": "P01 auth and workspace isolation not yet implemented",
+    "next": "Begin P01: local setup wizard, login, workspaces, roles, and audit",
+    "utc": "2026-12-13T04:16:57.583052+00:00",
+    "head": null,
+    "status": "done"
+  },
+  "history": [
+    {
+      "action": "start",
+      "agent": "Antigravity",
+      "task": "P00.1",
+      "files": "none",
+      "test": "not run",
+      "risk": "toolchain inventory pending",
+      "next": "Check installed tools and plan P00 slices",
+      "utc": "2026-12-13T04:08:47.429458+00:00",
+      "head": null,
+      "status": "running"
+    },
+    {
+      "action": "start",
+      "agent": "Antigravity",
+      "task": "P00.3",
+      "files": ".gitignore,docs/evidence/P00.md,docs/adr/0001-monorepo-and-stack.md,docs/adr/0002-postgres-queue-and-migrations.md",
+      "test": "toolchain verified; git init main",
+      "risk": "Compose and services not yet created",
+      "next": "Create LICENSE, .env.example, README.md, and monorepo skeleton",
+      "utc": "2026-12-13T04:09:22.011101+00:00",
+      "head": null,
+      "status": "running"
+    },
+    {
+      "action": "start",
+      "agent": "Antigravity",
+      "task": "P00.6",
+      "files": "compose.yml,.github/workflows/ci.yml,LICENSE,.env.example,README.md,pnpm-workspace.yaml,package.json,apps/web,services/api,services/worker,migrations,docs/adr,docs/evidence/P00.md",
+      "test": "PASS pytest 5/5; tsc --noEmit 0 errors; docker compose up db/api/worker/web healthy; migrate up/down/up + seed + /healthz /readyz /v1/demo/summary /api/health verified",
+      "risk": "P01 auth and workspace isolation not yet implemented",
+      "next": "Begin P01: local setup wizard, login, workspaces, roles, and audit",
+      "utc": "2026-12-13T04:16:57.444861+00:00",
+      "head": null,
+      "status": "running"
+    },
+    {
+      "action": "done",
+      "agent": "Antigravity",
+      "task": "P00.6",
+      "files": "compose.yml,.github/workflows/ci.yml,LICENSE,.env.example,README.md,pnpm-workspace.yaml,package.json,apps/web,services/api,services/worker,migrations,docs/adr,docs/evidence/P00.md",
+      "test": "PASS pytest 5/5; tsc --noEmit 0 errors; docker compose up db/api/worker/web healthy; migrate up/down/up + seed + /healthz /readyz /v1/demo/summary /api/health verified",
+      "risk": "P01 auth and workspace isolation not yet implemented",
+      "next": "Begin P01: local setup wizard, login, workspaces, roles, and audit",
+      "utc": "2026-12-13T04:16:57.583052+00:00",
+      "head": null,
+      "status": "done"
+    }
+  ]
+}

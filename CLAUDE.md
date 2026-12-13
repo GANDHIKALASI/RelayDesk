@@ -1,0 +1,1 @@
+Read START_HERE.md and MASTER_PROMPT.md before edits. Inspect PLAN.md and PROGRESS.json. Follow the single-writer recovery protocol. Checkpoint before editing, after each small slice and before stopping. Never discard another contributor’s work.
